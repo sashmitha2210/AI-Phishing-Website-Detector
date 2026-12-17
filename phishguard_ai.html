@@ -1,0 +1,3225 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard AI — Phishing Website Risk Screener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>/* ==========================================================================
+   PhishGuard AI — Stylesheet (CSS3)
+   Premium Dark Cybersecurity Dashboard + Light Theme Support
+   ========================================================================== */
+
+:root {
+  /* Dark Navy Cybersecurity Palette (Default) */
+  --bg-primary: #060b18;
+  --bg-secondary: #0b1224;
+  --bg-surface: #0f172a;
+  --bg-surface-elevated: #162038;
+  --bg-surface-hover: #1d2948;
+  --bg-glass: rgba(15, 23, 42, 0.78);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.26);
+
+  /* Brand & Accent Gradients */
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #06b6d4;
+  --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --ambient-glow: radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.12), transparent 42%);
+
+  /* Semantic Status Colors */
+  --status-safe: #10b981;
+  --status-safe-bg: rgba(16, 185, 129, 0.12);
+  --status-safe-border: rgba(16, 185, 129, 0.32);
+
+  --status-suspicious: #f59e0b;
+  --status-suspicious-bg: rgba(245, 158, 11, 0.12);
+  --status-suspicious-border: rgba(245, 158, 11, 0.34);
+
+  --status-phishing: #ef4444;
+  --status-phishing-bg: rgba(239, 68, 68, 0.12);
+  --status-phishing-border: rgba(239, 68, 68, 0.34);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Elevation & Radius */
+  --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
+  --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.45);
+  --shadow-lg: 0 16px 40px rgba(2, 6, 23, 0.6);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --sidebar-width: 264px;
+  --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Override */
+[data-theme="light"] {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #e2e8f0;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+
+  --ambient-glow: radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.08), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.08), transparent 42%);
+
+  --status-safe: #059669;
+  --status-safe-bg: rgba(5, 150, 105, 0.1);
+  --status-safe-border: rgba(5, 150, 105, 0.28);
+
+  --status-suspicious: #d97706;
+  --status-suspicious-bg: rgba(217, 119, 6, 0.1);
+  --status-suspicious-border: rgba(217, 119, 6, 0.28);
+
+  --status-phishing: #dc2626;
+  --status-phishing-bg: rgba(220, 38, 38, 0.1);
+  --status-phishing-border: rgba(220, 38, 38, 0.28);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  background-image: var(--ambient-glow);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.55;
+  min-height: 1024px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   App Shell Layout
+   ========================================================================== */
+.app-shell {
+  display: flex;
+  min-height: 1024px;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 1024px;
+  z-index: 40;
+  transition: transform var(--transition-base), background-color var(--transition-base);
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--brand-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Navigation */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  text-align: left;
+}
+
+.nav-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.nav-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.nav-btn.active {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+}
+
+.nav-btn.active svg {
+  opacity: 1;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-secondary);
+}
+
+.nav-btn.active .nav-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.engine-status-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.engine-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.engine-status-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Mobile Header */
+.mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 35;
+}
+
+.menu-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 38;
+}
+
+.sidebar-overlay.open {
+  display: block;
+}
+
+/* Main Content */
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px 36px 48px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Section Views */
+.view-section {
+  display: none;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeSlideIn 220ms ease-out;
+}
+
+.view-section.active {
+  display: flex;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Cards & Surfaces
+   ========================================================================== */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Disclaimer Banner */
+.info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.info-banner svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-banner strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Buttons & Inputs
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.32);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-gradient-hover);
+  box-shadow: 0 8px 26px rgba(139, 92, 246, 0.42);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  background: var(--status-phishing-bg);
+  border: 1px solid var(--status-phishing-border);
+  color: var(--status-phishing);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--status-phishing);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.8125rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   1. Dashboard KPIs & Charts
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.kpi-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-icon.total {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--accent-blue);
+}
+
+.kpi-icon.safe {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+}
+
+.kpi-icon.suspicious {
+  background: var(--status-suspicious-bg);
+  color: var(--status-suspicious);
+}
+
+.kpi-icon.phishing {
+  background: var(--status-phishing-bg);
+  color: var(--status-phishing);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.kpi-meta {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+/* Detection Distribution Bar */
+.dist-bar-track {
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-elevated);
+  overflow: hidden;
+  display: flex;
+  margin: 16px 0 20px;
+}
+
+.dist-seg {
+  height: 100%;
+  transition: width 400ms ease;
+}
+
+.dist-seg.safe { background: var(--status-safe); }
+.dist-seg.suspicious { background: var(--status-suspicious); }
+.dist-seg.phishing { background: var(--status-phishing); }
+
+.dist-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.dist-legend-item {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dist-legend-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot.safe { background: var(--status-safe); }
+.legend-dot.suspicious { background: var(--status-suspicious); }
+.legend-dot.phishing { background: var(--status-phishing); }
+
+.dist-legend-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Recent Scans List */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  width: 100%;
+  text-align: left;
+}
+
+.recent-item:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  transform: translateX(2px);
+}
+
+.recent-url {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 280px;
+}
+
+.recent-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   2. URL Scanner & 3. Result Section
+   ========================================================================== */
+.scanner-card {
+  background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%);
+  border: 1px solid var(--border-strong);
+}
+
+.scanner-form {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.url-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.url-input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.url-input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.url-input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.url-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+.sample-urls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sample-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.sample-chip {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sample-chip:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-blue);
+}
+
+/* Scanning Progress Indicator */
+.scan-progress-box {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scan-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.scan-spinner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-cyan);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(59, 130, 246, 0.25);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.scan-bar-track {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-elevated);
+  overflow: hidden;
+}
+
+.scan-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--brand-gradient);
+  border-radius: var(--radius-full);
+  transition: width 180ms ease;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-safe {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+  border: 1px solid var(--status-safe-border);
+}
+
+.badge-suspicious {
+  background: var(--status-suspicious-bg);
+  color: var(--status-suspicious);
+  border: 1px solid var(--status-suspicious-border);
+}
+
+.badge-phishing {
+  background: var(--status-phishing-bg);
+  color: var(--status-phishing);
+  border: 1px solid var(--status-phishing-border);
+}
+
+/* Result Section */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid var(--border-strong);
+}
+
+.result-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Circular Score Gauge */
+.gauge-wrap {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gauge-svg {
+  width: 144px;
+  height: 144px;
+  transform: rotate(-90deg);
+}
+
+.gauge-track {
+  fill: none;
+  stroke: var(--bg-surface-elevated);
+  stroke-width: 11;
+}
+
+.gauge-progress {
+  fill: none;
+  stroke: var(--accent-blue);
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1), stroke 300ms ease;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.gauge-score {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gauge-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+.result-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.result-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.risk-level-pill {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.result-url-display {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+}
+
+.result-explanation {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Extracted Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.feature-tile {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feature-name {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.feature-val {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.feature-val.ok { color: var(--status-safe); }
+.feature-val.warn { color: var(--status-suspicious); }
+.feature-val.danger { color: var(--status-phishing); }
+
+/* Indicators List */
+.indicators-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.indicator-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.indicator-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.indicator-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.indicator-dot.high { background: var(--status-phishing); }
+.indicator-dot.medium { background: var(--status-suspicious); }
+.indicator-dot.low { background: var(--status-safe); }
+
+.indicator-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.indicator-desc {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.indicator-points {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. Scan History
+   ========================================================================== */
+.history-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.filter-pill.active {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.history-table-wrap {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.history-table th {
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+
+.history-row {
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.history-row:hover {
+  background: var(--bg-surface-hover);
+}
+
+.history-url-cell {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 44px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   6. Threat Intelligence
+   ========================================================================== */
+.intel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.intel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intel-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.intel-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--accent-purple);
+}
+
+.pattern-example-box {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  word-break: break-all;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   7. Settings
+   ========================================================================== */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.setting-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.setting-info p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  width: 54px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition-fast);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--brand-gradient);
+  border-color: transparent;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(24px);
+}
+
+/* ==========================================================================
+   Toasts & Confirmation Modal
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+  max-width: 360px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: toastIn 220ms ease-out;
+}
+
+.toast.success { border-left: 4px solid var(--status-safe); }
+.toast.error { border-left: 4px solid var(--status-phishing); }
+.toast.info { border-left: 4px solid var(--accent-blue); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 90;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .mobile-header {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    height: 1024px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    padding: 22px 18px 40px;
+  }
+
+  .intel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .result-badges-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scanner-form {
+    flex-direction: column;
+  }
+
+  .dist-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+<body>
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div class="brand" style="padding: 0;">
+      <div class="brand-icon" style="width: 34px; height: 34px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">PhishGuard AI</span>
+      </div>
+    </div>
+    <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">PhishGuard AI</span>
+            <span class="brand-tag">URL Threat Screener</span>
+          </div>
+        </div>
+
+        <nav>
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-btn active" data-view="dashboard" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                  <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                  <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                </svg>
+                <span>Dashboard</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-view="scanner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6"></path>
+                  <path d="M8 11h6"></path>
+                </svg>
+                <span>URL Scanner</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-view="history">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M12 7v5l4 2"></path>
+                </svg>
+                <span>Scan History</span>
+                <span id="historyNavBadge" class="nav-badge tabular-nums">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-view="intelligence">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path>
+                  <path d="M9 21h6"></path>
+                </svg>
+                <span>Threat Intelligence</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-view="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Settings</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="engine-status-card">
+          <div class="engine-status-row">
+            <span class="status-dot"></span>
+            <span>Heuristic Screening Demo</span>
+          </div>
+          <p class="engine-status-note">
+            Preliminary URL-feature analysis. Structured for Python Flask ML API integration.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <main class="main-content">
+
+        <!-- ==============================================================
+             VIEW 1: DASHBOARD
+             ============================================================== -->
+        <section id="view-dashboard" class="view-section active" aria-labelledby="dashboardHeading">
+          <div class="section-header">
+            <div>
+              <h1 id="dashboardHeading" class="section-title">Security Overview</h1>
+              <p class="section-subtitle">Real-time URL screening telemetry persisted locally in your browser.</p>
+            </div>
+            <button type="button" id="dashboardQuickScanBtn" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <span>Scan New URL</span>
+            </button>
+          </div>
+
+          <div class="info-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div>
+              <strong>Preliminary URL-Feature Screening Demo:</strong> PhishGuard AI evaluates lexical and structural URL features in JavaScript. It is not a trained ML classifier or live threat feed, and clean URL patterns alone cannot verify a website is safe.
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="card card-interactive kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Websites Scanned</span>
+                <div class="kpi-icon total">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div id="statTotal" class="kpi-value tabular-nums">0</div>
+              <div id="statAvgScore" class="kpi-meta tabular-nums">Avg. Risk Score: 0/100</div>
+            </article>
+
+            <article class="card card-interactive kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Safe Websites</span>
+                <div class="kpi-icon safe">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+              </div>
+              <div id="statSafe" class="kpi-value tabular-nums">0</div>
+              <div id="statSafePct" class="kpi-meta tabular-nums">0% of total scans</div>
+            </article>
+
+            <article class="card card-interactive kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Suspicious Websites</span>
+                <div class="kpi-icon suspicious">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+              </div>
+              <div id="statSuspicious" class="kpi-value tabular-nums">0</div>
+              <div class="kpi-meta">Requires manual review</div>
+            </article>
+
+            <article class="card card-interactive kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Phishing Websites</span>
+                <div class="kpi-icon phishing">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                  </svg>
+                </div>
+              </div>
+              <div id="statPhishing" class="kpi-value tabular-nums">0</div>
+              <div id="statPhishingPct" class="kpi-meta tabular-nums">0% of total scans</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Detection Distribution -->
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Detection Statistics</h2>
+              </div>
+              <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                Proportional breakdown of URL risk classifications across all recorded scans.
+              </p>
+              <div class="dist-bar-track" aria-label="Detection breakdown bar">
+                <div id="distSegSafe" class="dist-seg safe" style="width: 0%;"></div>
+                <div id="distSegSuspicious" class="dist-seg suspicious" style="width: 0%;"></div>
+                <div id="distSegPhishing" class="dist-seg phishing" style="width: 0%;"></div>
+              </div>
+              <div class="dist-legend">
+                <div class="dist-legend-item">
+                  <span class="dist-legend-label"><span class="legend-dot safe"></span>Safe</span>
+                  <span id="legendSafeCount" class="dist-legend-val tabular-nums">0 (0%)</span>
+                </div>
+                <div class="dist-legend-item">
+                  <span class="dist-legend-label"><span class="legend-dot suspicious"></span>Suspicious</span>
+                  <span id="legendSuspiciousCount" class="dist-legend-val tabular-nums">0 (0%)</span>
+                </div>
+                <div class="dist-legend-item">
+                  <span class="dist-legend-label"><span class="legend-dot phishing"></span>Phishing</span>
+                  <span id="legendPhishingCount" class="dist-legend-val tabular-nums">0 (0%)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Recent Scans -->
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Activity</h2>
+              </div>
+              <div id="recentScansList" class="recent-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 2: URL SCANNER & RESULT SECTION
+             ============================================================== -->
+        <section id="view-scanner" class="view-section" aria-labelledby="scannerHeading">
+          <div class="section-header">
+            <div>
+              <h1 id="scannerHeading" class="section-title">URL Feature Scanner</h1>
+              <p class="section-subtitle">Inspect any URL for structural anomalies, obfuscation patterns, and lexical risk indicators.</p>
+            </div>
+          </div>
+
+          <article class="card scanner-card">
+            <form id="scannerForm" class="scanner-form" novalidate>
+              <div class="url-input-wrap">
+                <svg class="url-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <input type="url" id="urlInput" class="url-input" placeholder="Enter website URL (e.g. https://portal.company.com/account)" aria-label="Website URL to analyze" autocomplete="off">
+              </div>
+              <button type="submit" id="analyzeBtn" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Analyze Website</span>
+              </button>
+            </form>
+
+            <div class="sample-urls-row">
+              <span class="sample-label">Try sample test inputs:</span>
+              <button type="button" class="sample-chip" data-sample-url="https://developer.mozilla.org/en-US/docs/Web">Clean Docs URL</button>
+              <button type="button" class="sample-chip" data-sample-url="http://account-verify.portal-update-billing.xyz/login?session=8932">Suspicious Pattern</button>
+              <button type="button" class="sample-chip" data-sample-url="http://192.168.1.45/secure-login-verify-paypal/update@confirm.tk?auth=1&amp;reset=2">High-Risk Phishing Pattern</button>
+            </div>
+
+            <!-- Animated Scanning Progress -->
+            <div id="scanProgressBox" class="scan-progress-box" hidden>
+              <div class="scan-progress-top">
+                <div class="scan-spinner-row">
+                  <div class="spinner"></div>
+                  <span id="scanProgressStep">Initializing URL analyzer...</span>
+                </div>
+                <span id="scanProgressPct" class="mono tabular-nums">0%</span>
+              </div>
+              <div class="scan-bar-track">
+                <div id="scanBarFill" class="scan-bar-fill"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Result Section -->
+          <article id="resultSection" class="card result-card" hidden>
+            <div class="result-hero">
+              <div class="gauge-wrap" aria-label="Risk score gauge">
+                <svg class="gauge-svg" viewBox="0 0 140 140">
+                  <circle class="gauge-track" cx="70" cy="70" r="58"></circle>
+                  <circle id="gaugeProgress" class="gauge-progress" cx="70" cy="70" r="58"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span id="gaugeScoreText" class="gauge-score tabular-nums">0%</span>
+                  <span class="gauge-label">Risk Score</span>
+                </div>
+              </div>
+
+              <div class="result-summary">
+                <div class="result-badges-row">
+                  <span id="resultBadge" class="badge badge-safe">SAFE</span>
+                  <span id="resultRiskLevel" class="risk-level-pill">Low URL-Feature Risk</span>
+                  <span id="resultEngineTag" class="risk-level-pill">Preliminary Heuristic Demo</span>
+                </div>
+                <div id="resultUrlDisplay" class="result-url-display"></div>
+                <p id="resultExplanation" class="result-explanation"></p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="card-title" style="margin-bottom: 14px;">Extracted URL Security Features</h3>
+              <div id="featuresGrid" class="features-grid"></div>
+            </div>
+
+            <div>
+              <h3 class="card-title" style="margin-bottom: 14px;">Detected Indicators &amp; Risk Breakdown</h3>
+              <div id="indicatorsList" class="indicators-list"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 3: SCAN HISTORY
+             ============================================================== -->
+        <section id="view-history" class="view-section" aria-labelledby="historyHeading">
+          <div class="section-header">
+            <div>
+              <h1 id="historyHeading" class="section-title">Scan History</h1>
+              <p class="section-subtitle">Click any recorded scan to inspect its full risk breakdown.</p>
+            </div>
+            <button type="button" id="clearHistoryBtn" class="btn btn-danger btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Clear History</span>
+            </button>
+          </div>
+
+          <article class="card">
+            <div class="history-controls" style="margin-bottom: 18px;">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="search" id="historySearchInput" class="search-input" placeholder="Search scanned URLs or results..." aria-label="Search scan history">
+              </div>
+
+              <div class="filter-pills" role="group" aria-label="Filter scan history by classification">
+                <button type="button" class="filter-pill active" data-filter="ALL">All</button>
+                <button type="button" class="filter-pill" data-filter="SAFE">Safe</button>
+                <button type="button" class="filter-pill" data-filter="SUSPICIOUS">Suspicious</button>
+                <button type="button" class="filter-pill" data-filter="PHISHING">Phishing</button>
+              </div>
+            </div>
+
+            <div id="historyTableWrap" class="history-table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Website URL</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Result</th>
+                    <th>Risk Score</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="historyEmptyState" class="empty-state" hidden>
+              <div class="empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </div>
+              <h3>No Scan History Yet</h3>
+              <p>Analyzed websites will appear here automatically and persist across page refreshes.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 4: THREAT INTELLIGENCE
+             ============================================================== -->
+        <section id="view-intelligence" class="view-section" aria-labelledby="intelHeading">
+          <div class="section-header">
+            <div>
+              <h1 id="intelHeading" class="section-title">Threat Intelligence</h1>
+              <p class="section-subtitle">Learn how attackers craft deceptive URLs and test live examples in the scanner.</p>
+            </div>
+          </div>
+
+          <div class="intel-tabs" role="tablist" aria-label="Threat intelligence categories">
+            <button type="button" class="filter-pill active" data-intel-tab="warning-signs">Phishing Warning Signs</button>
+            <button type="button" class="filter-pill" data-intel-tab="url-patterns">Suspicious URL Patterns</button>
+            <button type="button" class="filter-pill" data-intel-tab="security-tips">Security Checklist</button>
+          </div>
+
+          <!-- Tab 1: Warning Signs -->
+          <div data-intel-panel="warning-signs" class="intel-grid">
+            <article class="card card-interactive intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Subdomain Brand Impersonation</h3>
+                <span class="intel-tag">High Risk</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                Attackers place a trusted brand name in the subdomain (e.g., <code>paypal.com.verify-account.xyz</code>) while the true registered domain is controlled by them.
+              </p>
+            </article>
+
+            <article class="card card-interactive intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Raw IP Address Hostnames</h3>
+                <span class="intel-tag">High Risk</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                Legitimate banks and SaaS platforms serve login pages from verified domain names, not raw IPv4/IPv6 addresses.
+              </p>
+            </article>
+
+            <article class="card card-interactive intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Punycode &amp; Homograph Spoofing</h3>
+                <span class="intel-tag">Deceptive</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                Lookalike Unicode characters encoded with <code>xn--</code> prefixes mimic familiar Latin letters to trick visual inspection.
+              </p>
+            </article>
+
+            <article class="card card-interactive intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Urgency &amp; Credential Bait</h3>
+                <span class="intel-tag">Social Engineering</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                URLs packed with terms like <code>verify</code>, <code>suspend</code>, <code>unlock</code>, or <code>billing</code> often accompany urgent emails pressuring immediate sign-in.
+              </p>
+            </article>
+          </div>
+
+          <!-- Tab 2: Suspicious URL Patterns -->
+          <div data-intel-panel="url-patterns" class="intel-grid" hidden>
+            <article class="card intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">The &#34;@&#34; Redirect Trick</h3>
+                <span class="intel-tag">Obfuscation</span>
+              </div>
+              <div class="pattern-example-box">https://trusted-bank.com@198.51.100.24/login</div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Browsers treat everything before <code>@</code> as userinfo and navigate to the host after <code>@</code>.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" data-test-url="https://trusted-bank.com@198.51.100.24/login">Test in Scanner</button>
+            </article>
+
+            <article class="card intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Multi-Hyphen Disposable TLD</h3>
+                <span class="intel-tag">Lookalike</span>
+              </div>
+              <div class="pattern-example-box">http://secure-account-update-portal.tk/signin</div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Combines unencrypted HTTP, multiple hyphens, credential keywords, and a high-abuse free TLD.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" data-test-url="http://secure-account-update-portal.tk/signin">Test in Scanner</button>
+            </article>
+
+            <article class="card intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Punycode Homograph URL</h3>
+                <span class="intel-tag">Spoofing</span>
+              </div>
+              <div class="pattern-example-box">https://xn--pple-43d.com/account/verify</div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Uses internationalized <code>xn--</code> encoding to imitate a recognizable consumer brand.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" data-test-url="https://xn--pple-43d.com/account/verify">Test in Scanner</button>
+            </article>
+
+            <article class="card intel-card">
+              <div class="intel-card-top">
+                <h3 class="card-title">Shortened Link Masking</h3>
+                <span class="intel-tag">Opaque Target</span>
+              </div>
+              <div class="pattern-example-box">https://bit.ly/3xVerifyWalletNow</div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                Hides the final destination domain until redirected, bypassing quick visual URL checks.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" data-test-url="https://bit.ly/3xVerifyWalletNow">Test in Scanner</button>
+            </article>
+          </div>
+
+          <!-- Tab 3: Security Tips Checklist -->
+          <div data-intel-panel="security-tips" class="card" hidden>
+            <div class="card-header">
+              <h3 class="card-title">Interactive Phishing Defense Checklist</h3>
+            </div>
+            <div class="indicators-list">
+              <label class="indicator-item" style="cursor: pointer;">
+                <div class="indicator-left">
+                  <input type="checkbox" class="tip-checkbox" data-tip-id="tip1" style="margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent-blue);">
+                  <div>
+                    <div class="indicator-title">Inspect the Registered Root Domain</div>
+                    <div class="indicator-desc">Always read the domain immediately preceding the first single slash (e.g., <code>company.com</code>), ignoring deceptive subdomains.</div>
+                  </div>
+                </div>
+              </label>
+
+              <label class="indicator-item" style="cursor: pointer;">
+                <div class="indicator-left">
+                  <input type="checkbox" class="tip-checkbox" data-tip-id="tip2" style="margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent-blue);">
+                  <div>
+                    <div class="indicator-title">Never Rely on HTTPS Padlocks Alone</div>
+                    <div class="indicator-desc">Phishing sites routinely obtain free TLS certificates. HTTPS encrypts transit, not the trustworthiness of the site owner.</div>
+                  </div>
+                </div>
+              </label>
+
+              <label class="indicator-item" style="cursor: pointer;">
+                <div class="indicator-left">
+                  <input type="checkbox" class="tip-checkbox" data-tip-id="tip3" style="margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent-blue);">
+                  <div>
+                    <div class="indicator-title">Use Phishing-Resistant MFA (Passkeys / FIDO2)</div>
+                    <div class="indicator-desc">Hardware keys and passkeys bind authentication to the exact origin domain, blocking credential replay on lookalike sites.</div>
+                  </div>
+                </div>
+              </label>
+
+              <label class="indicator-item" style="cursor: pointer;">
+                <div class="indicator-left">
+                  <input type="checkbox" class="tip-checkbox" data-tip-id="tip4" style="margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent-blue);">
+                  <div>
+                    <div class="indicator-title">Navigate via Bookmarks for Sensitive Accounts</div>
+                    <div class="indicator-desc">For banking, cloud consoles, and email, open your saved bookmark instead of clicking links inside unexpected messages.</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 5: SETTINGS
+             ============================================================== -->
+        <section id="view-settings" class="view-section" aria-labelledby="settingsHeading">
+          <div class="section-header">
+            <div>
+              <h1 id="settingsHeading" class="section-title">Settings</h1>
+              <p class="section-subtitle">Customize appearance, backend integration hooks, and local storage data.</p>
+            </div>
+          </div>
+
+          <div class="settings-list">
+            <article class="card setting-row">
+              <div class="setting-info">
+                <h3>Appearance Theme</h3>
+                <p id="themeLabelText">Dark Mode Active</p>
+              </div>
+              <label class="toggle-switch" aria-label="Toggle light or dark theme">
+                <input type="checkbox" id="themeToggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </article>
+
+            <article class="card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="setting-row" style="padding: 0;">
+                <div class="setting-info">
+                  <h3>Python Flask ML Backend Adapter</h3>
+                  <p>Optional endpoint for connecting a trained scikit-learn / PyTorch Flask prediction API (<code>POST /api/predict</code>). Falls back to local heuristic demo if offline.</p>
+                </div>
+                <label class="toggle-switch" aria-label="Enable remote Flask ML API">
+                  <input type="checkbox" id="flaskModeToggle">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="scanner-form">
+                <input type="url" id="flaskEndpointInput" class="url-input" style="padding-left: 14px;" placeholder="http://127.0.0.1:5000/api/predict" aria-label="Flask API endpoint URL">
+                <button type="button" id="saveApiConfigBtn" class="btn btn-secondary">Save Endpoint</button>
+              </div>
+            </article>
+
+            <article class="card setting-row">
+              <div class="setting-info">
+                <h3>Clear All Local Data</h3>
+                <p>Permanently erase all scan history, checklist progress, and saved preferences from browser storage.</p>
+              </div>
+              <button type="button" id="clearAllDataBtn" class="btn btn-danger">Clear All Data</button>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="modalTitle" class="card-title">Confirm Action</h2>
+      <p id="modalMessage" style="color: var(--text-secondary); font-size: 0.9375rem;"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancelBtn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="modalConfirmBtn" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>/**
+ * PhishGuard AI — Frontend Application Logic (Vanilla JavaScript)
+ *
+ * SECURITY NOTE:
+ * This frontend performs preliminary URL-feature-based heuristic risk screening
+ * in the browser for demonstration purposes. It is NOT a live AI/ML classifier
+ * or domain reputation database. The analyzer is structured behind an async
+ * API adapter (`PhishGuardAPI`) so a Python Flask ML backend can replace the
+ * local heuristic engine seamlessly.
+ */
+
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     1. Configuration & Storage Abstraction (with sandboxed iframe fallback)
+     ======================================================================== */
+  const STORAGE_KEYS = {
+    HISTORY: 'phishguard_scan_history_v1',
+    THEME: 'phishguard_theme_v1',
+    API_CONFIG: 'phishguard_api_config_v1',
+    CHECKLIST: 'phishguard_tips_checklist_v1'
+  };
+
+  const memoryFallback = {};
+
+  function storageGet(key, fallbackValue) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw !== null ? JSON.parse(raw) : fallbackValue;
+    } catch (_err) {
+      return Object.prototype.hasOwnProperty.call(memoryFallback, key)
+        ? memoryFallback[key]
+        : fallbackValue;
+    }
+  }
+
+  function storageSet(key, value) {
+    memoryFallback[key] = value;
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_err) {
+      // Sandboxed opaque origins may restrict localStorage; fallback remains active
+    }
+  }
+
+  function storageRemove(key) {
+    delete memoryFallback[key];
+    try {
+      window.localStorage.removeItem(key);
+    } catch (_err) {
+      // Ignore storage restriction in sandboxed environments
+    }
+  }
+
+  /* ========================================================================
+     2. Application State
+     ======================================================================== */
+  const state = {
+    activeView: 'dashboard',
+    history: storageGet(STORAGE_KEYS.HISTORY, []),
+    theme: storageGet(STORAGE_KEYS.THEME, 'dark'),
+    apiConfig: storageGet(STORAGE_KEYS.API_CONFIG, {
+      useRemoteFlaskApi: false,
+      endpoint: 'http://127.0.0.1:5000/api/predict'
+    }),
+    checklist: storageGet(STORAGE_KEYS.CHECKLIST, {}),
+    currentResult: null,
+    historyFilter: 'ALL',
+    historySearch: '',
+    intelTab: 'warning-signs',
+    isScanning: false,
+    modalConfirmCallback: null
+  };
+
+  /* ========================================================================
+     3. URL Validation, Feature Extraction & Heuristic Risk Engine
+     ======================================================================== */
+  const SUSPICIOUS_KEYWORDS = [
+    'login', 'signin', 'verify', 'update', 'secure', 'account', 'banking',
+    'confirm', 'wallet', 'password', 'credential', 'paypal', 'support',
+    'unlock', 'suspend', 'billing', 'webscr', 'auth', 'recover', 'bonus'
+  ];
+
+  const SUSPICIOUS_TLDS = [
+    '.tk', '.ml', '.ga', '.cf', '.gq', '.xyz', '.top', '.click', '.zip', '.work', '.rest'
+  ];
+
+  const URL_SHORTENERS = [
+    'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rb.gy'
+  ];
+
+  /**
+   * Validates and normalizes a user-entered URL string.
+   * Rejects empty strings, whitespace-only values, and malformed hostnames.
+   */
+  function validateAndNormalizeUrl(rawInput) {
+    const trimmed = (rawInput || '').trim();
+    if (!trimmed) {
+      return { valid: false, error: 'Please enter a website URL before scanning.' };
+    }
+    if (/\s/.test(trimmed)) {
+      return { valid: false, error: 'URLs cannot contain spaces. Please check your input.' };
+    }
+
+    const withScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed)
+      ? trimmed
+      : 'https://' + trimmed;
+
+    let parsed;
+    try {
+      parsed = new URL(withScheme);
+    } catch (_e) {
+      return { valid: false, error: 'Invalid URL format. Example: https://example.com' };
+    }
+
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return { valid: false, error: 'Only HTTP and HTTPS website URLs are supported.' };
+    }
+
+    const hostname = parsed.hostname;
+    const isIpv4 = /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname);
+    const isIpv6 = hostname.startsWith('[') && hostname.endsWith(']');
+    if (!hostname || (!hostname.includes('.') && !isIpv4 && !isIpv6 && hostname !== 'localhost')) {
+      return { valid: false, error: 'Please enter a valid domain name or IP address.' };
+    }
+
+    return { valid: true, parsed: parsed, normalizedUrl: parsed.href };
+  }
+
+  /**
+   * Extracts structural and lexical URL features using JavaScript.
+   * Matches the feature vector expected by a future Python Flask ML model.
+   */
+  function extractUrlFeatures(parsedUrl) {
+    const fullUrl = parsedUrl.href;
+    const hostname = parsedUrl.hostname.toLowerCase();
+    const pathAndQuery = (parsedUrl.pathname + parsedUrl.search + parsedUrl.hash).toLowerCase();
+
+    const urlLength = fullUrl.length;
+    const dotCount = (fullUrl.match(/\./g) || []).length;
+    const hyphenCount = (fullUrl.match(/-/g) || []).length;
+    const specialCharCount = (fullUrl.match(/[@?=_%&~!$+,;]/g) || []).length;
+
+    const isIpv4 = /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname);
+    const isIpv6 = hostname.startsWith('[') && hostname.endsWith(']');
+    const hasIpAddress = isIpv4 || isIpv6;
+
+    const hasHttps = parsedUrl.protocol === 'https:';
+
+    // Subdomain calculation
+    let subdomainCount = 0;
+    if (!hasIpAddress && hostname !== 'localhost') {
+      const parts = hostname.split('.').filter(Boolean);
+      // e.g., sub.example.com -> 3 parts -> 1 subdomain
+      subdomainCount = Math.max(0, parts.length - 2);
+    }
+
+    // Suspicious pattern detection
+    const matchedKeywords = SUSPICIOUS_KEYWORDS.filter(
+      (kw) => hostname.includes(kw) || pathAndQuery.includes(kw)
+    );
+    const hasAtSymbol = fullUrl.includes('@');
+    const hasDoubleSlashInPath = parsedUrl.pathname.includes('//');
+    const hasPunycode = hostname.includes('xn--');
+    const hasSuspiciousTld = SUSPICIOUS_TLDS.some((tld) => hostname.endsWith(tld));
+    const isShortener = URL_SHORTENERS.some((s) => hostname === s || hostname.endsWith('.' + s));
+    const digitCountInHost = (hostname.match(/\d/g) || []).length;
+
+    const patternFlags = [];
+    if (matchedKeywords.length > 0) patternFlags.push(`Sensitive keywords (${matchedKeywords.slice(0, 4).join(', ')})`);
+    if (hasAtSymbol) patternFlags.push('Contains "@" credential/redirect symbol');
+    if (hasDoubleSlashInPath) patternFlags.push('Extra "//" redirect pattern in path');
+    if (hasPunycode) patternFlags.push('Punycode (xn--) internationalized domain');
+    if (hasSuspiciousTld) patternFlags.push('High-risk / commonly abused TLD');
+    if (isShortener) patternFlags.push('URL shortener masking final destination');
+    if (!hasIpAddress && digitCountInHost >= 4) patternFlags.push('Excessive digits in hostname');
+
+    return {
+      urlLength,
+      dotCount,
+      hyphenCount,
+      specialCharCount,
+      hasIpAddress,
+      hasHttps,
+      subdomainCount,
+      matchedKeywords,
+      hasAtSymbol,
+      hasDoubleSlashInPath,
+      hasPunycode,
+      hasSuspiciousTld,
+      isShortener,
+      digitCountInHost,
+      suspiciousPatternCount: patternFlags.length,
+      patternFlags
+    };
+  }
+
+  /**
+   * Computes a preliminary 0–100 risk score from extracted URL features.
+   */
+  function heuristicRiskScorer(features, normalizedUrl) {
+    let score = 0;
+    const indicators = [];
+
+    if (features.hasIpAddress) {
+      score += 32;
+      indicators.push({
+        title: 'IP Address Used as Hostname',
+        description: 'Legitimate services rarely ask users to visit raw IP addresses instead of a domain name.',
+        severity: 'high',
+        points: '+32'
+      });
+    }
+
+    if (!features.hasHttps) {
+      score += 18;
+      indicators.push({
+        title: 'No HTTPS Encryption',
+        description: 'The URL uses unencrypted HTTP, exposing traffic to interception.',
+        severity: 'medium',
+        points: '+18'
+      });
+    }
+
+    if (features.hasAtSymbol) {
+      score += 24;
+      indicators.push({
+        title: '"@" Symbol in URL',
+        description: 'The "@" character can obscure the actual destination host after the username section.',
+        severity: 'high',
+        points: '+24'
+      });
+    }
+
+    if (features.hasPunycode) {
+      score += 22;
+      indicators.push({
+        title: 'Punycode Domain Detected (xn--)',
+        description: 'Internationalized domains can be abused for homograph lookalike attacks.',
+        severity: 'high',
+        points: '+22'
+      });
+    }
+
+    if (features.urlLength > 100) {
+      score += 18;
+      indicators.push({
+        title: 'Unusually Long URL (> 100 chars)',
+        description: `URL length is ${features.urlLength} characters. Long URLs are often used to hide suspicious parameters.`,
+        severity: 'medium',
+        points: '+18'
+      });
+    } else if (features.urlLength > 75) {
+      score += 10;
+      indicators.push({
+        title: 'Moderately Long URL (> 75 chars)',
+        description: `URL length is ${features.urlLength} characters, slightly above typical landing URLs.`,
+        severity: 'medium',
+        points: '+10'
+      });
+    }
+
+    if (features.subdomainCount >= 3) {
+      score += 18;
+      indicators.push({
+        title: 'Excessive Subdomains',
+        description: `Detected ${features.subdomainCount} subdomains, a common technique to mimic trusted brands.`,
+        severity: 'high',
+        points: '+18'
+      });
+    } else if (features.subdomainCount === 2) {
+      score += 8;
+      indicators.push({
+        title: 'Multiple Subdomains',
+        description: 'Detected 2 subdomains. Verify the root domain carefully.',
+        severity: 'medium',
+        points: '+8'
+      });
+    }
+
+    if (features.hyphenCount >= 3) {
+      score += 14;
+      indicators.push({
+        title: 'Multiple Hyphens in URL',
+        description: `Found ${features.hyphenCount} hyphens, frequently used in deceptive lookalike domains.`,
+        severity: 'medium',
+        points: '+14'
+      });
+    } else if (features.hyphenCount >= 1) {
+      score += 4;
+    }
+
+    if (features.specialCharCount >= 6) {
+      score += 14;
+      indicators.push({
+        title: 'High Special Character Density',
+        description: `Detected ${features.specialCharCount} special characters (@, ?, =, &, %, etc.) indicating complex query/obfuscation.`,
+        severity: 'medium',
+        points: '+14'
+      });
+    }
+
+    if (features.dotCount >= 5) {
+      score += 10;
+      indicators.push({
+        title: 'High Dot Count',
+        description: `URL contains ${features.dotCount} dots, which can indicate deeply nested subdomains or file-extension spoofing.`,
+        severity: 'medium',
+        points: '+10'
+      });
+    }
+
+    if (features.matchedKeywords.length > 0) {
+      const kwPoints = Math.min(24, features.matchedKeywords.length * 8);
+      score += kwPoints;
+      indicators.push({
+        title: 'Phishing-Related Keywords Detected',
+        description: `Found sensitive terms: ${features.matchedKeywords.slice(0, 5).join(', ')}.`,
+        severity: features.matchedKeywords.length >= 2 ? 'high' : 'medium',
+        points: `+${kwPoints}`
+      });
+    }
+
+    if (features.hasSuspiciousTld) {
+      score += 14;
+      indicators.push({
+        title: 'Commonly Abused Top-Level Domain',
+        description: 'This TLD is frequently seen in disposable or low-cost phishing campaigns.',
+        severity: 'medium',
+        points: '+14'
+      });
+    }
+
+    if (features.isShortener) {
+      score += 12;
+      indicators.push({
+        title: 'URL Shortener Service',
+        description: 'Shortened links hide the true destination domain until clicked.',
+        severity: 'medium',
+        points: '+12'
+      });
+    }
+
+    if (features.hasDoubleSlashInPath) {
+      score += 10;
+      indicators.push({
+        title: 'Double Slash in Path',
+        description: 'Extra "//" after the domain can indicate an open redirect pattern.',
+        severity: 'medium',
+        points: '+10'
+      });
+    }
+
+    if (!features.hasIpAddress && features.digitCountInHost >= 4) {
+      score += 10;
+      indicators.push({
+        title: 'Excessive Digits in Hostname',
+        description: `Hostname contains ${features.digitCountInHost} digits, often seen in auto-generated domains.`,
+        severity: 'medium',
+        points: '+10'
+      });
+    }
+
+    // Clamp score 0..100
+    const riskScore = Math.max(0, Math.min(100, Math.round(score)));
+
+    let result = 'SAFE';
+    let riskLevel = 'Low Risk (Preliminary)';
+    let explanation = '';
+
+    if (riskScore >= 65) {
+      result = 'PHISHING';
+      riskLevel = 'High Risk / Likely Phishing';
+      explanation =
+        'Multiple high-risk URL structural anomalies were detected (such as deceptive subdomains, IP hostnames, or credential-harvesting keywords). Avoid entering credentials or downloading files from this link.';
+    } else if (riskScore >= 30) {
+      result = 'SUSPICIOUS';
+      riskLevel = 'Moderate Risk';
+      explanation =
+        'This URL exhibits several unusual structural patterns that warrant caution. Verify the root domain independently before signing in or sharing sensitive data.';
+    } else {
+      result = 'SAFE';
+      riskLevel = 'Low URL-Feature Risk';
+      explanation =
+        'No major phishing-style URL anomalies were flagged by preliminary lexical screening. However, HTTPS and clean URL patterns alone do NOT guarantee a site is verified safe—always verify the domain and context.';
+    }
+
+    if (indicators.length === 0) {
+      indicators.push({
+        title: 'No Lexical Red Flags Triggered',
+        description: 'Standard URL length, clean domain structure, and HTTPS protocol observed. Still exercise standard caution.',
+        severity: 'low',
+        points: '0'
+      });
+    }
+
+    const now = new Date();
+    return {
+      id: 'scan_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 7),
+      url: normalizedUrl,
+      timestamp: now.toISOString(),
+      date: now.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }),
+      time: now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }),
+      result,
+      riskScore,
+      riskLevel,
+      explanation,
+      features,
+      indicators,
+      engineMode: 'Preliminary Heuristic Demo'
+    };
+  }
+
+  /**
+   * API Adapter: Ready to connect to a Python Flask ML backend.
+   * When `useRemoteFlaskApi` is enabled, sends { url, features } to Flask;
+   * otherwise runs the local JavaScript heuristic demonstration engine.
+   */
+  const PhishGuardAPI = {
+    async analyze(rawUrl) {
+      const validation = validateAndNormalizeUrl(rawUrl);
+      if (!validation.valid) {
+        throw new Error(validation.error);
+      }
+
+      const features = extractUrlFeatures(validation.parsed);
+
+      if (state.apiConfig.useRemoteFlaskApi && state.apiConfig.endpoint) {
+        try {
+          const response = await fetch(state.apiConfig.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              url: validation.normalizedUrl,
+              features: features
+            })
+          });
+          if (!response.ok) {
+            throw new Error(`Flask API returned HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          return {
+            ...heuristicRiskScorer(features, validation.normalizedUrl),
+            ...data,
+            engineMode: 'Python Flask ML API'
+          };
+        } catch (apiError) {
+          showToast(`Flask API unreachable (${apiError.message}). Falling back to local heuristic demo.`, 'info');
+        }
+      }
+
+      return heuristicRiskScorer(features, validation.normalizedUrl);
+    }
+  };
+
+  /* ========================================================================
+     4. DOM References
+     ======================================================================== */
+  const el = {
+    html: document.documentElement,
+    sidebar: document.getElementById('sidebar'),
+    sidebarOverlay: document.getElementById('sidebarOverlay'),
+    menuToggleBtn: document.getElementById('menuToggleBtn'),
+    navButtons: document.querySelectorAll('.nav-btn'),
+    viewSections: document.querySelectorAll('.view-section'),
+    historyNavBadge: document.getElementById('historyNavBadge'),
+
+    // Dashboard
+    statTotal: document.getElementById('statTotal'),
+    statSafe: document.getElementById('statSafe'),
+    statSuspicious: document.getElementById('statSuspicious'),
+    statPhishing: document.getElementById('statPhishing'),
+    statSafePct: document.getElementById('statSafePct'),
+    statPhishingPct: document.getElementById('statPhishingPct'),
+    statAvgScore: document.getElementById('statAvgScore'),
+    distSegSafe: document.getElementById('distSegSafe'),
+    distSegSuspicious: document.getElementById('distSegSuspicious'),
+    distSegPhishing: document.getElementById('distSegPhishing'),
+    legendSafeCount: document.getElementById('legendSafeCount'),
+    legendSuspiciousCount: document.getElementById('legendSuspiciousCount'),
+    legendPhishingCount: document.getElementById('legendPhishingCount'),
+    recentScansList: document.getElementById('recentScansList'),
+    dashboardQuickScanBtn: document.getElementById('dashboardQuickScanBtn'),
+
+    // Scanner & Result
+    scannerForm: document.getElementById('scannerForm'),
+    urlInput: document.getElementById('urlInput'),
+    analyzeBtn: document.getElementById('analyzeBtn'),
+    scanProgressBox: document.getElementById('scanProgressBox'),
+    scanProgressStep: document.getElementById('scanProgressStep'),
+    scanProgressPct: document.getElementById('scanProgressPct'),
+    scanBarFill: document.getElementById('scanBarFill'),
+    sampleChips: document.querySelectorAll('.sample-chip'),
+
+    resultSection: document.getElementById('resultSection'),
+    gaugeProgress: document.getElementById('gaugeProgress'),
+    gaugeScoreText: document.getElementById('gaugeScoreText'),
+    resultBadge: document.getElementById('resultBadge'),
+    resultRiskLevel: document.getElementById('resultRiskLevel'),
+    resultEngineTag: document.getElementById('resultEngineTag'),
+    resultUrlDisplay: document.getElementById('resultUrlDisplay'),
+    resultExplanation: document.getElementById('resultExplanation'),
+    featuresGrid: document.getElementById('featuresGrid'),
+    indicatorsList: document.getElementById('indicatorsList'),
+
+    // History
+    historySearchInput: document.getElementById('historySearchInput'),
+    historyFilterPills: document.querySelectorAll('.filter-pill'),
+    clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+    historyTableBody: document.getElementById('historyTableBody'),
+    historyEmptyState: document.getElementById('historyEmptyState'),
+    historyTableWrap: document.getElementById('historyTableWrap'),
+
+    // Threat Intelligence
+    intelTabBtns: document.querySelectorAll('[data-intel-tab]'),
+    intelPanels: document.querySelectorAll('[data-intel-panel]'),
+    testPatternBtns: document.querySelectorAll('[data-test-url]'),
+    tipCheckboxes: document.querySelectorAll('.tip-checkbox'),
+
+    // Settings
+    themeToggle: document.getElementById('themeToggle'),
+    themeLabelText: document.getElementById('themeLabelText'),
+    flaskEndpointInput: document.getElementById('flaskEndpointInput'),
+    flaskModeToggle: document.getElementById('flaskModeToggle'),
+    saveApiConfigBtn: document.getElementById('saveApiConfigBtn'),
+    clearAllDataBtn: document.getElementById('clearAllDataBtn'),
+
+    // Modal & Toasts
+    confirmModal: document.getElementById('confirmModal'),
+    modalTitle: document.getElementById('modalTitle'),
+    modalMessage: document.getElementById('modalMessage'),
+    modalCancelBtn: document.getElementById('modalCancelBtn'),
+    modalConfirmBtn: document.getElementById('modalConfirmBtn'),
+    toastContainer: document.getElementById('toastContainer')
+  };
+
+  /* ========================================================================
+     5. Navigation & Theme Management
+     ======================================================================== */
+  function switchView(viewName) {
+    state.activeView = viewName;
+    el.navButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-view') === viewName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-current', isMatch ? 'page' : 'false');
+    });
+
+    el.viewSections.forEach((sec) => {
+      const isMatch = sec.id === `view-${viewName}`;
+      sec.classList.toggle('active', isMatch);
+    });
+
+    closeMobileSidebar();
+  }
+
+  function openMobileSidebar() {
+    el.sidebar.classList.add('open');
+    el.sidebarOverlay.classList.add('open');
+  }
+
+  function closeMobileSidebar() {
+    el.sidebar.classList.remove('open');
+    el.sidebarOverlay.classList.remove('open');
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme === 'light' ? 'light' : 'dark';
+    el.html.setAttribute('data-theme', state.theme);
+    el.themeToggle.checked = state.theme === 'light';
+    el.themeLabelText.textContent = state.theme === 'light' ? 'Light Mode Active' : 'Dark Mode Active';
+    storageSet(STORAGE_KEYS.THEME, state.theme);
+  }
+
+  /* ========================================================================
+     6. Rendering: Dashboard, Result, History
+     ======================================================================== */
+  function renderDashboard() {
+    const total = state.history.length;
+    const safeCount = state.history.filter((item) => item.result === 'SAFE').length;
+    const suspiciousCount = state.history.filter((item) => item.result === 'SUSPICIOUS').length;
+    const phishingCount = state.history.filter((item) => item.result === 'PHISHING').length;
+
+    const safePct = total > 0 ? Math.round((safeCount / total) * 100) : 0;
+    const suspiciousPct = total > 0 ? Math.round((suspiciousCount / total) * 100) : 0;
+    const phishingPct = total > 0 ? Math.max(0, 100 - safePct - suspiciousPct) : 0;
+
+    const avgScore = total > 0
+      ? Math.round(state.history.reduce((acc, item) => acc + item.riskScore, 0) / total)
+      : 0;
+
+    el.statTotal.textContent = total;
+    el.statSafe.textContent = safeCount;
+    el.statSuspicious.textContent = suspiciousCount;
+    el.statPhishing.textContent = phishingCount;
+    el.statSafePct.textContent = `${safePct}% of total scans`;
+    el.statPhishingPct.textContent = `${total > 0 ? Math.round((phishingCount / total) * 100) : 0}% of total scans`;
+    el.statAvgScore.textContent = `Avg. Risk Score: ${avgScore}/100`;
+    el.historyNavBadge.textContent = total;
+
+    el.distSegSafe.style.width = `${safePct}%`;
+    el.distSegSuspicious.style.width = `${suspiciousPct}%`;
+    el.distSegPhishing.style.width = `${phishingPct}%`;
+
+    el.legendSafeCount.textContent = `${safeCount} (${safePct}%)`;
+    el.legendSuspiciousCount.textContent = `${suspiciousCount} (${suspiciousPct}%)`;
+    el.legendPhishingCount.textContent = `${phishingCount} (${total > 0 ? Math.round((phishingCount / total) * 100) : 0}%)`;
+
+    // Recent Scans
+    const recent = state.history.slice(0, 5);
+    if (recent.length === 0) {
+      el.recentScansList.innerHTML = `
+        <div class="empty-state" style="padding: 28px 16px;">
+          <p>No websites scanned yet. Run your first URL check to populate live telemetry.</p>
+        </div>`;
+      return;
+    }
+
+    el.recentScansList.innerHTML = '';
+    recent.forEach((scan) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recent-item';
+      btn.innerHTML = `
+        <div style="min-width: 0;">
+          <div class="recent-url" title="${escapeHtml(scan.url)}">${escapeHtml(scan.url)}</div>
+          <div class="recent-time">${escapeHtml(scan.date)} at ${escapeHtml(scan.time)} &bull; Score: ${scan.riskScore}/100</div>
+        </div>
+        <span class="badge ${getBadgeClass(scan.result)}">${escapeHtml(scan.result)}</span>
+      `;
+      btn.addEventListener('click', () => openScanResult(scan));
+      el.recentScansList.appendChild(btn);
+    });
+  }
+
+  function renderScanResult(scan) {
+    if (!scan) {
+      el.resultSection.hidden = true;
+      return;
+    }
+
+    state.currentResult = scan;
+    el.resultSection.hidden = false;
+
+    // Circular SVG Gauge (radius = 58 => circumference ≈ 364.42)
+    const radius = 58;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference - (scan.riskScore / 100) * circumference;
+
+    el.gaugeProgress.style.strokeDasharray = `${circumference}`;
+    el.gaugeProgress.style.strokeDashoffset = `${circumference}`;
+
+    const strokeColor =
+      scan.result === 'PHISHING'
+        ? 'var(--status-phishing)'
+        : scan.result === 'SUSPICIOUS'
+        ? 'var(--status-suspicious)'
+        : 'var(--status-safe)';
+
+    el.gaugeProgress.style.stroke = strokeColor;
+    requestAnimationFrame(() => {
+      el.gaugeProgress.style.strokeDashoffset = `${offset}`;
+    });
+
+    el.gaugeScoreText.textContent = `${scan.riskScore}%`;
+    el.resultBadge.className = `badge ${getBadgeClass(scan.result)}`;
+    el.resultBadge.textContent = scan.result;
+    el.resultRiskLevel.textContent = scan.riskLevel;
+    el.resultEngineTag.textContent = scan.engineMode || 'Preliminary Heuristic Demo';
+    el.resultUrlDisplay.textContent = scan.url;
+    el.resultExplanation.textContent = scan.explanation;
+
+    // Extracted Features Grid
+    const f = scan.features;
+    const featureCards = [
+      {
+        label: 'URL Length',
+        value: `${f.urlLength} chars`,
+        tone: f.urlLength > 100 ? 'danger' : f.urlLength > 75 ? 'warn' : 'ok'
+      },
+      {
+        label: 'Dot Count',
+        value: f.dotCount,
+        tone: f.dotCount >= 5 ? 'warn' : 'ok'
+      },
+      {
+        label: 'Hyphen Count',
+        value: f.hyphenCount,
+        tone: f.hyphenCount >= 3 ? 'warn' : 'ok'
+      },
+      {
+        label: 'Special Characters',
+        value: f.specialCharCount,
+        tone: f.specialCharCount >= 6 ? 'warn' : 'ok'
+      },
+      {
+        label: 'IP in Hostname',
+        value: f.hasIpAddress ? 'Detected' : 'None',
+        tone: f.hasIpAddress ? 'danger' : 'ok'
+      },
+      {
+        label: 'HTTPS Protocol',
+        value: f.hasHttps ? 'Enabled' : 'Missing',
+        tone: f.hasHttps ? 'ok' : 'warn'
+      },
+      {
+        label: 'Subdomains',
+        value: f.subdomainCount,
+        tone: f.subdomainCount >= 3 ? 'danger' : f.subdomainCount >= 2 ? 'warn' : 'ok'
+      },
+      {
+        label: 'Suspicious Patterns',
+        value: f.suspiciousPatternCount,
+        tone: f.suspiciousPatternCount >= 2 ? 'danger' : f.suspiciousPatternCount === 1 ? 'warn' : 'ok'
+      }
+    ];
+
+    el.featuresGrid.innerHTML = featureCards
+      .map(
+        (card) => `
+        <div class="feature-tile">
+          <span class="feature-name">${escapeHtml(card.label)}</span>
+          <span class="feature-val tabular-nums ${card.tone}">${escapeHtml(String(card.value))}</span>
+        </div>`
+      )
+      .join('');
+
+    // Detected Indicators
+    el.indicatorsList.innerHTML = scan.indicators
+      .map(
+        (ind) => `
+        <div class="indicator-item">
+          <div class="indicator-left">
+            <span class="indicator-dot ${ind.severity}"></span>
+            <div>
+              <div class="indicator-title">${escapeHtml(ind.title)}</div>
+              <div class="indicator-desc">${escapeHtml(ind.description)}</div>
+            </div>
+          </div>
+          <span class="indicator-points tabular-nums">${escapeHtml(ind.points)} pts</span>
+        </div>`
+      )
+      .join('');
+  }
+
+  function renderHistory() {
+    const query = state.historySearch.trim().toLowerCase();
+    const filtered = state.history.filter((item) => {
+      const matchesFilter = state.historyFilter === 'ALL' || item.result === state.historyFilter;
+      const matchesQuery =
+        !query ||
+        item.url.toLowerCase().includes(query) ||
+        item.result.toLowerCase().includes(query);
+      return matchesFilter && matchesQuery;
+    });
+
+    if (filtered.length === 0) {
+      el.historyTableWrap.hidden = true;
+      el.historyEmptyState.hidden = false;
+      el.historyEmptyState.querySelector('h3').textContent =
+        state.history.length === 0 ? 'No Scan History Yet' : 'No Matching Scans Found';
+      el.historyEmptyState.querySelector('p').textContent =
+        state.history.length === 0
+          ? 'Analyzed websites will appear here automatically and persist across page refreshes.'
+          : 'Try adjusting your search query or status filter.';
+      return;
+    }
+
+    el.historyTableWrap.hidden = false;
+    el.historyEmptyState.hidden = true;
+    el.historyTableBody.innerHTML = '';
+
+    filtered.forEach((scan) => {
+      const tr = document.createElement('tr');
+      tr.className = 'history-row';
+      tr.title = 'Click to inspect full scan report';
+      tr.innerHTML = `
+        <td class="history-url-cell" title="${escapeHtml(scan.url)}">${escapeHtml(scan.url)}</td>
+        <td class="tabular-nums">${escapeHtml(scan.date)}</td>
+        <td class="tabular-nums">${escapeHtml(scan.time)}</td>
+        <td><span class="badge ${getBadgeClass(scan.result)}">${escapeHtml(scan.result)}</span></td>
+        <td class="tabular-nums"><strong>${scan.riskScore}%</strong></td>
+      `;
+      tr.addEventListener('click', () => openScanResult(scan));
+      el.historyTableBody.appendChild(tr);
+    });
+  }
+
+  function openScanResult(scan) {
+    el.urlInput.value = scan.url;
+    switchView('scanner');
+    renderScanResult(scan);
+    el.resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ========================================================================
+     7. Scanning Workflow with Animated Indicator
+     ======================================================================== */
+  async function runUrlScan(rawUrl) {
+    if (state.isScanning) return;
+
+    const validation = validateAndNormalizeUrl(rawUrl);
+    if (!validation.valid) {
+      showToast(validation.error, 'error');
+      el.urlInput.focus();
+      return;
+    }
+
+    state.isScanning = true;
+    el.analyzeBtn.disabled = true;
+    el.scanProgressBox.hidden = false;
+    el.resultSection.hidden = true;
+
+    const steps = [
+      { pct: 25, text: 'Validating URL structure & protocol...' },
+      { pct: 55, text: 'Extracting lexical & domain features...' },
+      { pct: 85, text: 'Evaluating heuristic risk indicators...' },
+      { pct: 100, text: 'Generating preliminary risk report...' }
+    ];
+
+    for (const step of steps) {
+      el.scanProgressStep.textContent = step.text;
+      el.scanProgressPct.textContent = `${step.pct}%`;
+      el.scanBarFill.style.width = `${step.pct}%`;
+      await delay(170);
+    }
+
+    try {
+      const result = await PhishGuardAPI.analyze(rawUrl);
+      state.history.unshift(result);
+      storageSet(STORAGE_KEYS.HISTORY, state.history);
+
+      renderDashboard();
+      renderHistory();
+      renderScanResult(result);
+
+      const toastType = result.result === 'SAFE' ? 'success' : result.result === 'PHISHING' ? 'error' : 'info';
+      showToast(`Scan complete: ${result.result} (${result.riskScore}% risk)`, toastType);
+    } catch (err) {
+      showToast(err.message || 'Unable to analyze URL.', 'error');
+    } finally {
+      state.isScanning = false;
+      el.analyzeBtn.disabled = false;
+      el.scanProgressBox.hidden = true;
+      el.scanBarFill.style.width = '0%';
+    }
+  }
+
+  /* ========================================================================
+     8. Modals & Notifications
+     ======================================================================== */
+  function openConfirmModal(title, message, onConfirm) {
+    el.modalTitle.textContent = title;
+    el.modalMessage.textContent = message;
+    state.modalConfirmCallback = onConfirm;
+    el.confirmModal.hidden = false;
+  }
+
+  function closeConfirmModal() {
+    el.confirmModal.hidden = true;
+    state.modalConfirmCallback = null;
+  }
+
+  function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    el.toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      toast.style.transition = 'opacity 200ms ease, transform 200ms ease';
+      setTimeout(() => toast.remove(), 220);
+    }, 3400);
+  }
+
+  /* ========================================================================
+     9. Helpers
+     ======================================================================== */
+  function getBadgeClass(result) {
+    if (result === 'PHISHING') return 'badge-phishing';
+    if (result === 'SUSPICIOUS') return 'badge-suspicious';
+    return 'badge-safe';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function delay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  /* ========================================================================
+     10. Event Listeners & Initialization
+     ======================================================================== */
+  function bindEvents() {
+    // Sidebar Navigation
+    el.navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-view');
+        if (target) switchView(target);
+      });
+    });
+
+    el.menuToggleBtn.addEventListener('click', () => {
+      if (el.sidebar.classList.contains('open')) {
+        closeMobileSidebar();
+      } else {
+        openMobileSidebar();
+      }
+    });
+
+    el.sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+    el.dashboardQuickScanBtn.addEventListener('click', () => {
+      switchView('scanner');
+      el.urlInput.focus();
+    });
+
+    // Scanner Form
+    el.scannerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runUrlScan(el.urlInput.value);
+    });
+
+    el.sampleChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const sampleUrl = chip.getAttribute('data-sample-url');
+        if (sampleUrl) {
+          el.urlInput.value = sampleUrl;
+          runUrlScan(sampleUrl);
+        }
+      });
+    });
+
+    // History Search & Filters
+    el.historySearchInput.addEventListener('input', (e) => {
+      state.historySearch = e.target.value;
+      renderHistory();
+    });
+
+    el.historyFilterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        state.historyFilter = pill.getAttribute('data-filter') || 'ALL';
+        el.historyFilterPills.forEach((p) => p.classList.toggle('active', p === pill));
+        renderHistory();
+      });
+    });
+
+    el.clearHistoryBtn.addEventListener('click', () => {
+      if (state.history.length === 0) {
+        showToast('Scan history is already empty.', 'info');
+        return;
+      }
+      openConfirmModal(
+        'Clear Scan History?',
+        'This will permanently remove all saved URL scan records and reset dashboard statistics.',
+        () => {
+          state.history = [];
+          state.currentResult = null;
+          storageSet(STORAGE_KEYS.HISTORY, []);
+          renderDashboard();
+          renderHistory();
+          renderScanResult(null);
+          showToast('Scan history cleared.', 'success');
+        }
+      );
+    });
+
+    // Threat Intelligence Tabs & Interactive Actions
+    el.intelTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-intel-tab');
+        state.intelTab = tab;
+        el.intelTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        el.intelPanels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-intel-panel') !== tab;
+        });
+      });
+    });
+
+    el.testPatternBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const url = btn.getAttribute('data-test-url');
+        if (url) {
+          switchView('scanner');
+          el.urlInput.value = url;
+          runUrlScan(url);
+        }
+      });
+    });
+
+    el.tipCheckboxes.forEach((cb) => {
+      const tipId = cb.getAttribute('data-tip-id');
+      cb.checked = Boolean(state.checklist[tipId]);
+      cb.addEventListener('change', () => {
+        state.checklist[tipId] = cb.checked;
+        storageSet(STORAGE_KEYS.CHECKLIST, state.checklist);
+      });
+    });
+
+    // Settings
+    el.themeToggle.addEventListener('change', () => {
+      applyTheme(el.themeToggle.checked ? 'light' : 'dark');
+      showToast(`Switched to ${state.theme} theme.`, 'info');
+    });
+
+    el.flaskEndpointInput.value = state.apiConfig.endpoint;
+    el.flaskModeToggle.checked = Boolean(state.apiConfig.useRemoteFlaskApi);
+
+    el.saveApiConfigBtn.addEventListener('click', () => {
+      state.apiConfig = {
+        useRemoteFlaskApi: el.flaskModeToggle.checked,
+        endpoint: el.flaskEndpointInput.value.trim() || 'http://127.0.0.1:5000/api/predict'
+      };
+      storageSet(STORAGE_KEYS.API_CONFIG, state.apiConfig);
+      showToast('Backend API settings saved.', 'success');
+    });
+
+    el.clearAllDataBtn.addEventListener('click', () => {
+      openConfirmModal(
+        'Clear All Application Data?',
+        'This will erase scan history, reset theme preferences, and clear your security checklist.',
+        () => {
+          storageRemove(STORAGE_KEYS.HISTORY);
+          storageRemove(STORAGE_KEYS.THEME);
+          storageRemove(STORAGE_KEYS.API_CONFIG);
+          storageRemove(STORAGE_KEYS.CHECKLIST);
+
+          state.history = [];
+          state.currentResult = null;
+          state.checklist = {};
+          state.apiConfig = {
+            useRemoteFlaskApi: false,
+            endpoint: 'http://127.0.0.1:5000/api/predict'
+          };
+
+          el.flaskEndpointInput.value = state.apiConfig.endpoint;
+          el.flaskModeToggle.checked = false;
+          el.tipCheckboxes.forEach((cb) => {
+            cb.checked = false;
+          });
+
+          applyTheme('dark');
+          renderDashboard();
+          renderHistory();
+          renderScanResult(null);
+          showToast('All local data has been reset.', 'success');
+        }
+      );
+    });
+
+    // Confirmation Modal
+    el.modalCancelBtn.addEventListener('click', closeConfirmModal);
+    el.modalConfirmBtn.addEventListener('click', () => {
+      if (typeof state.modalConfirmCallback === 'function') {
+        state.modalConfirmCallback();
+      }
+      closeConfirmModal();
+    });
+    el.confirmModal.addEventListener('click', (e) => {
+      if (e.target === el.confirmModal) closeConfirmModal();
+    });
+  }
+
+  function init() {
+    applyTheme(state.theme);
+    bindEvents();
+    renderDashboard();
+    renderHistory();
+    switchView('dashboard');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+
+
+</body></html>
