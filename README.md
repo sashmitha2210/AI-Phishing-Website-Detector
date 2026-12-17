@@ -62,7 +62,7 @@ Then open the address shown in the terminal (for example http://127.0.0.1:5000) 
 
 M.V.SASHMITHA
 B.E. CSE, Rajalakshmi Institute of Technology
-Faculty In-charge: S. Avudai Selvi
+
 
 ## Disclaimer
 
